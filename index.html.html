@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Studio Megha">
+<title>Studio Megha</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pink:#D4537E;--pink-dark:#993556;--pink-light:#FBEAF0;
+  --bg:#0F0D10;--surface:#1A171C;--surface2:#231F26;--border:#2E2A32;--border2:#3D3842;
+  --text:#F0ECF3;--text2:#9C8FA8;--text3:#5C5364;
+  --green:#639922;--green-bg:#1A2210;--red:#E24B4A;--red-bg:#200F0F;
+  --teal:#1D9E75;--teal-bg:#0D1F1A;--amber:#BA7517;--purple:#7F77DD;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:40px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:10}
+.logo{font-size:17px;font-weight:600;letter-spacing:-0.3px}
+.logo em{color:var(--pink);font-style:normal}
+.nav{display:flex;gap:2px;background:var(--surface);border-radius:10px;padding:3px;border:1px solid var(--border)}
+.nav button{padding:6px 12px;border:none;border-radius:8px;font-size:12px;cursor:pointer;background:transparent;color:var(--text2);transition:all 0.15s}
+.nav button.active{background:var(--pink);color:#fff;font-weight:500}
+.page{display:none;padding:20px;max-width:600px;margin:0 auto}
+.page.active{display:block}
+.date-row{display:flex;align-items:center;gap:8px;margin-bottom:1.25rem}
+.date-row input[type=date]{flex:1;padding:8px 10px;border:1px solid var(--border);border-radius:10px;font-size:14px;background:var(--surface);color:var(--text)}
+.nb{padding:8px 13px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--text2);cursor:pointer;font-size:16px}
+.nb:hover{background:var(--surface)}
+.blk{border:1px solid var(--border);border-radius:14px;margin-bottom:1rem;overflow:hidden}
+.bh{padding:10px 14px;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:space-between}
+.bh-pink{background:#2A151D;color:#F4A0BC;border-bottom:1px solid #4A1E2E}
+.bh-teal{background:#0D2018;color:#7DDFC0;border-bottom:1px solid #1A4030}
+.bh-gray{background:var(--surface2);color:var(--text2);border-bottom:1px solid var(--border)}
+.bd{padding:12px 14px;background:var(--surface)}
+.cr{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)}
+.cr:last-child{border-bottom:none}
+.clabel{font-size:14px}
+.cctrl{display:flex;align-items:center;gap:12px}
+.cbtn{width:30px;height:30px;border:1px solid var(--border2);border-radius:8px;background:transparent;color:var(--text);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cbtn:hover{background:var(--surface2)}
+.cval{font-size:18px;font-weight:600;min-width:24px;text-align:center}
+.pink{color:var(--pink)}.teal{color:var(--teal)}.amber{color:var(--amber)}.purple{color:var(--purple)}.green{color:var(--green)}.red{color:var(--red)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.pf label{display:block;font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px}
+.pf input{width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:var(--surface2);color:var(--text)}
+.pf input:focus{outline:none;border-color:var(--pink)}
+.rtotal{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:9px 12px;background:var(--surface2);border-radius:10px}
+.rtotal-lbl{font-size:12px;color:var(--text3)}
+.rtotal-val{font-size:15px;font-weight:600}
+.erow{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.erow input{padding:8px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:var(--surface2);color:var(--text)}
+.erow input:focus{outline:none;border-color:var(--pink)}
+.edesc{flex:2}.eamt{flex:1}
+.delbtn{padding:4px 8px;border:none;background:transparent;color:var(--text3);cursor:pointer;font-size:18px}
+.delbtn:hover{color:var(--red)}
+.addbtn{width:100%;padding:7px;border:1px dashed var(--border2);border-radius:8px;background:transparent;color:var(--text3);font-size:12px;cursor:pointer;margin-top:4px}
+.addbtn:hover{background:var(--surface2)}
+.netrow{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;margin-top:10px}
+.netrow.pos{background:var(--green-bg);color:var(--green)}
+.netrow.neg{background:var(--red-bg);color:var(--red)}
+.netrow.neu{background:var(--surface2);color:var(--text2)}
+.net-lbl{font-size:12px;font-weight:500}.net-val{font-size:17px;font-weight:600}
+.srow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.srow:last-child{border-bottom:none}
+.srow .sl{color:var(--text2)}.srow .sv{font-weight:500}
+.savebtn{width:100%;padding:13px;background:var(--pink);border:none;border-radius:12px;color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-top:1rem}
+.savebtn:hover{background:var(--pink-dark)}
+.mcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:1rem}
+.mc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.mcl{font-size:11px;color:var(--text3);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.4px}
+.mcv{font-size:22px;font-weight:600}
+.dc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px 15px;margin-bottom:8px}
+.dtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ddate{font-size:14px;font-weight:500}
+.ddtl{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px}
+.dbox{background:var(--surface2);border-radius:8px;padding:7px 9px}
+.dbox .dt{color:var(--text3);margin-bottom:2px}.dbox .dv{font-weight:500}
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;margin-right:4px;margin-bottom:4px}
+.p-sig{background:#2A151D;color:#F4A0BC}.p-cls{background:#221504;color:#DCAA60}.p-glam{background:#16153A;color:#B8B4F5}.p-party{background:#0D2018;color:#7DDFC0}
+.bw{margin-bottom:10px}
+.bl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.bt{background:var(--surface2);border-radius:4px;height:8px;overflow:hidden}
+.bf{height:100%;border-radius:4px}
+.bf-pink{background:var(--pink)}.bf-teal{background:var(--teal)}.bf-amber{background:var(--amber)}.bf-purple{background:var(--purple)}
+.divider{border:none;border-top:1px solid var(--border);margin:1.25rem 0}
+.shd{font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);margin-bottom:10px;margin-top:1.25rem}
+.empty{text-align:center;padding:3rem;color:var(--text3);font-size:14px}
+select{padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px;background:var(--surface);color:var(--text);width:100%}
+.bkp-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px}
+.bkp-box h3{font-size:14px;font-weight:600;margin-bottom:6px}
+.bkp-box p{font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.6}
+.bkp-btns{display:flex;gap:8px}
+.bbtn{flex:1;padding:11px;border:1px solid var(--border2);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px;cursor:pointer;font-weight:500}
+.bbtn:hover{background:var(--border)}
+.bbtn.primary{background:var(--pink);border-color:var(--pink-dark);color:#fff}
+.bbtn.primary:hover{background:var(--pink-dark)}
+.imp-status{margin-top:10px;font-size:13px;padding:9px 12px;border-radius:8px;display:none}
+.imp-status.ok{background:var(--green-bg);color:var(--green);display:block}
+.imp-status.err{background:var(--red-bg);color:var(--red);display:block}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">Studio <em>Megha</em></div>
+  <nav class="nav">
+    <button class="active" onclick="showPage('today')">Today</button>
+    <button onclick="showPage('history')">History</button>
+    <button onclick="showPage('analytics')">Analytics</button>
+    <button onclick="showPage('backup')">Backup</button>
+  </nav>
+</div>
+
+<!-- TODAY -->
+<div id="page-today" class="page active">
+  <div class="date-row">
+    <button class="nb" onclick="shiftDay(-1)">‹</button>
+    <input type="date" id="dayPicker" onchange="onDayChange()">
+    <button class="nb" onclick="shiftDay(1)">›</button>
+  </div>
+
+  <div class="blk">
+    <div class="bh bh-pink"><span>Bridal clients</span><span id="b-client-lbl" style="font-size:12px">0 clients</span></div>
+    <div class="bd">
+      <div class="cr"><span class="clabel">Signature</span><div class="cctrl"><button class="cbtn" onclick="adj('signature',-1)">−</button><span class="cval pink" id="cnt-signature">0</span><button class="cbtn" onclick="adj('signature',1)">+</button></div></div>
+      <div class="cr"><span class="clabel">Classic</span><div class="cctrl"><button class="cbtn" onclick="adj('classic',-1)">−</button><span class="cval amber" id="cnt-classic">0</span><button class="cbtn" onclick="adj('classic',1)">+</button></div></div>
+      <div class="cr" style="border-bottom:none"><span class="clabel">Glam</span><div class="cctrl"><button class="cbtn" onclick="adj('glam',-1)">−</button><span class="cval purple" id="cnt-glam">0</span><button class="cbtn" onclick="adj('glam',1)">+</button></div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="bh bh-pink"><span>Bridal revenue</span></div>
+    <div class="bd">
+      <div class="pgrid">
+        <div class="pf"><label>Cash (৳)</label><input type="number" id="b-cash" inputmode="decimal" placeholder="0" oninput="recalc()"></div>
+        <div class="pf"><label>bKash (৳)</label><input type="number" id="b-bkash" inputmode="decimal" placeholder="0" oninput="recalc()"></div>
+        <div class="pf"><label>Bank (৳)</label><input type="number" id="b-bank" inputmode="decimal" placeholder="0" oninput="recalc()"></div>
+      </div>
+      <div class="rtotal"><span class="rtotal-lbl">Total bridal revenue</span><span class="rtotal-val pink" id="b-rev-ttl">৳0</span></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="bh bh-gray"><span>Bridal expenses</span><span id="b-exp-hd" style="font-size:12px">৳0</span></div>
+    <div class="bd">
+      <div id="b-exp-list"></div>
+      <button class="addbtn" onclick="addExp('b')">+ Add expense</button>
+      <div class="netrow neu" id="b-netrow"><span class="net-lbl">Bridal net income</span><span class="net-val" id="b-net">৳0</span></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="bh bh-teal"><span>Party makeover clients</span><span id="p-client-lbl" style="font-size:12px">0 clients</span></div>
+    <div class="bd">
+      <div class="cr" style="border-bottom:none"><span class="clabel">Party clients</span><div class="cctrl"><button class="cbtn" onclick="adj('party',-1)">−</button><span class="cval teal" id="cnt-party">0</span><button class="cbtn" onclick="adj('party',1)">+</button></div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="bh bh-teal"><span>Party revenue</span></div>
+    <div class="bd">
+      <div class="pgrid">
+        <div class="pf"><label>Cash (৳)</label><input type="number" id="p-cash" inputmode="decimal" placeholder="0" oninput="recalc()"></div>
+        <div class="pf"><label>bKash (৳)</label><input type="number" id="p-bkash" inputmode="decimal" placeholder="0" oninput="recalc()"></div>
+        <div class="pf"><label>Bank (৳)</label><input type="number" id="p-bank" inputmode="decimal" placeholder="0" oninput="recalc()"></div>
+      </div>
+      <div class="rtotal"><span class="rtotal-lbl">Total party revenue</span><span class="rtotal-val teal" id="p-rev-ttl">৳0</span></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="bh bh-gray"><span>Party expenses</span><span id="p-exp-hd" style="font-size:12px">৳0</span></div>
+    <div class="bd">
+      <div id="p-exp-list"></div>
+      <button class="addbtn" onclick="addExp('p')">+ Add expense</button>
+      <div class="netrow neu" id="p-netrow"><span class="net-lbl">Party net income</span><span class="net-val" id="p-net">৳0</span></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="bh bh-gray"><span>Day total</span></div>
+    <div class="bd">
+      <div class="srow"><span class="sl">Total clients</span><span class="sv" id="dt-clients">0</span></div>
+      <div class="srow"><span class="sl">Bridal revenue</span><span class="sv pink" id="dt-brev">৳0</span></div>
+      <div class="srow"><span class="sl">Party revenue</span><span class="sv teal" id="dt-prev">৳0</span></div>
+      <div class="srow"><span class="sl">Total revenue</span><span class="sv" id="dt-rev">৳0</span></div>
+      <div class="srow"><span class="sl">Total expenses</span><span class="sv red" id="dt-exp">৳0</span></div>
+      <div class="netrow neu" id="dt-netrow" style="margin-top:10px"><span class="net-lbl">Day net income</span><span class="net-val" id="dt-net">৳0</span></div>
+    </div>
+  </div>
+
+  <button class="savebtn" onclick="saveDay()">Save day</button>
+</div>
+
+<!-- HISTORY -->
+<div id="page-history" class="page">
+  <div style="margin-bottom:1rem"><select id="histMonth" onchange="renderHistory()"></select></div>
+  <div class="mcs" id="hist-mcs"></div>
+  <div id="hist-list"></div>
+</div>
+
+<!-- ANALYTICS -->
+<div id="page-analytics" class="page">
+  <div class="mcs" id="an-mcs"></div>
+  <div class="shd">Bridal packages — all time</div>
+  <div id="an-pkgs"></div>
+  <div class="divider"></div>
+  <div class="shd">Payment method breakdown</div>
+  <div id="an-pay"></div>
+  <div class="divider"></div>
+  <div class="shd">Monthly revenue — last 6 months</div>
+  <div id="an-monthly"></div>
+  <div class="divider"></div>
+  <div class="shd">Bridal vs party</div>
+  <div id="an-split"></div>
+</div>
+
+<!-- BACKUP -->
+<div id="page-backup" class="page">
+  <div class="bkp-box">
+    <h3>Export backup</h3>
+    <p>Downloads all your data as a JSON file. Save it to Google Drive or WhatsApp it to yourself. Do this after every work day so you never lose data.</p>
+    <div class="bkp-btns">
+      <button class="bbtn primary" onclick="exportData()">Download JSON backup</button>
+    </div>
+  </div>
+
+  <div class="bkp-box">
+    <h3>Import backup</h3>
+    <p>Restore a previously exported JSON file. This loads all your saved days back into the app instantly.</p>
+    <div class="bkp-btns">
+      <button class="bbtn" onclick="document.getElementById('importFile').click()">Choose backup file</button>
+    </div>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+    <div id="imp-status" class="imp-status"></div>
+  </div>
+
+  <div class="bkp-box">
+    <h3>How to use across sessions</h3>
+    <p style="margin-bottom:0">1. Enter your day's data and tap Save day.<br>2. Go to Backup → Download JSON backup.<br>3. Next time you open this file: go to Backup → Import, pick your last backup.<br>4. All your data reloads. Then continue entering.</p>
+  </div>
+</div>
+
+<script>
+let db = JSON.parse(localStorage.getItem('smv3') || '{"days":{}}');
+let cur = new Date().toISOString().slice(0, 10);
+let cnts = {signature:0, classic:0, glam:0, party:0};
+let bExps=[], pExps=[], bId=0, pId=0;
+
+function save(){ localStorage.setItem('smv3', JSON.stringify(db)); }
+function fmt(n){ return '৳' + Math.round(n).toLocaleString(); }
+function fmtD(d){ return new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
+function gv(id){ return parseFloat(document.getElementById(id)?.value) || 0; }
+function sv(id, v){ const el = document.getElementById(id); if(el) el.textContent = v; }
+function setNet(rid, vid, n){ const r=document.getElementById(rid), v=document.getElementById(vid); if(!r||!v) return; r.className='netrow '+(n>0?'pos':n<0?'neg':'neu'); v.textContent=fmt(n); }
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav button').forEach((b,i)=>b.classList.toggle('active',['today','history','analytics','backup'][i]===name));
+  if(name==='history'){ buildMonthSel(); renderHistory(); }
+  if(name==='analytics') renderAnalytics();
+}
+
+function adj(k, d){
+  cnts[k] = Math.max(0, cnts[k]+d);
+  document.getElementById('cnt-'+k).textContent = cnts[k];
+  const bc = cnts.signature+cnts.classic+cnts.glam;
+  sv('b-client-lbl', bc+' client'+(bc!==1?'s':''));
+  sv('p-client-lbl', cnts.party+' client'+(cnts.party!==1?'s':''));
+  recalc();
+}
+
+function expSum(prefix){ return (prefix==='b'?bExps:pExps).reduce((s,id)=>s+(parseFloat(document.getElementById(prefix+'-ea-'+id)?.value)||0), 0); }
+
+function recalc(){
+  const bRev=gv('b-cash')+gv('b-bkash')+gv('b-bank');
+  const pRev=gv('p-cash')+gv('p-bkash')+gv('p-bank');
+  const bExp=expSum('b'), pExp=expSum('p');
+  const totClients=cnts.signature+cnts.classic+cnts.glam+cnts.party;
+  const totRev=bRev+pRev, totExp=bExp+pExp;
+  sv('b-rev-ttl',fmt(bRev)); sv('p-rev-ttl',fmt(pRev));
+  sv('b-exp-hd',fmt(bExp)); sv('p-exp-hd',fmt(pExp));
+  setNet('b-netrow','b-net',bRev-bExp);
+  setNet('p-netrow','p-net',pRev-pExp);
+  setNet('dt-netrow','dt-net',totRev-totExp);
+  sv('dt-clients',totClients); sv('dt-brev',fmt(bRev)); sv('dt-prev',fmt(pRev)); sv('dt-rev',fmt(totRev)); sv('dt-exp',fmt(totExp));
+}
+
+function addExp(prefix){
+  const ids = prefix==='b' ? bExps : pExps;
+  if(prefix==='b'){ bId++; ids.push(bId); } else { pId++; ids.push(pId); }
+  const id = prefix==='b' ? bId : pId;
+  const list = document.getElementById(prefix+'-exp-list');
+  const div = document.createElement('div');
+  div.className='erow'; div.id=prefix+'-er-'+id;
+  div.innerHTML=`<input class="edesc" type="text" id="${prefix}-ed-${id}" placeholder="Description"><input class="eamt" type="number" id="${prefix}-ea-${id}" placeholder="0" inputmode="decimal" oninput="recalc()"><button class="delbtn" onclick="rmExp('${prefix}',${id})">×</button>`;
+  list.appendChild(div); recalc();
+}
+
+function rmExp(prefix, id){
+  if(prefix==='b') bExps=bExps.filter(r=>r!==id); else pExps=pExps.filter(r=>r!==id);
+  document.getElementById(prefix+'-er-'+id)?.remove(); recalc();
+}
+
+function collectExp(prefix){
+  return (prefix==='b'?bExps:pExps).map(id=>({
+    desc:(document.getElementById(prefix+'-ed-'+id)?.value||'').trim(),
+    amt:parseFloat(document.getElementById(prefix+'-ea-'+id)?.value)||0
+  })).filter(e=>e.amt>0||e.desc);
+}
+
+function saveDay(){
+  db.days[cur]={
+    signature:cnts.signature, classic:cnts.classic, glam:cnts.glam, party:cnts.party,
+    bCash:gv('b-cash'), bBkash:gv('b-bkash'), bBank:gv('b-bank'),
+    pCash:gv('p-cash'), pBkash:gv('p-bkash'), pBank:gv('p-bank'),
+    bExpenses:collectExp('b'), pExpenses:collectExp('p'), saved:Date.now()
+  };
+  save();
+  const btn=document.querySelector('.savebtn');
+  btn.textContent='Saved ✓'; btn.style.background='#3B6D11';
+  setTimeout(()=>{ btn.textContent='Save day'; btn.style.background=''; }, 1500);
+}
+
+function loadDay(day){
+  const d = db.days[day] || {};
+  cnts = {signature:d.signature||0, classic:d.classic||0, glam:d.glam||0, party:d.party||0};
+  ['signature','classic','glam','party'].forEach(k=>document.getElementById('cnt-'+k).textContent=cnts[k]);
+  const bc = cnts.signature+cnts.classic+cnts.glam;
+  sv('b-client-lbl', bc+' client'+(bc!==1?'s':''));
+  sv('p-client-lbl', cnts.party+' client'+(cnts.party!==1?'s':''));
+  ['b-cash','b-bkash','b-bank','p-cash','p-bkash','p-bank'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  if(d.bCash) document.getElementById('b-cash').value=d.bCash;
+  if(d.bBkash) document.getElementById('b-bkash').value=d.bBkash;
+  if(d.bBank) document.getElementById('b-bank').value=d.bBank;
+  if(d.pCash) document.getElementById('p-cash').value=d.pCash;
+  if(d.pBkash) document.getElementById('p-bkash').value=d.pBkash;
+  if(d.pBank) document.getElementById('p-bank').value=d.pBank;
+  document.getElementById('b-exp-list').innerHTML=''; bExps=[]; bId=0;
+  document.getElementById('p-exp-list').innerHTML=''; pExps=[]; pId=0;
+  (d.bExpenses||[]).forEach(e=>{ addExp('b'); const id=bId; document.getElementById('b-ed-'+id).value=e.desc||''; document.getElementById('b-ea-'+id).value=e.amt||''; });
+  (d.pExpenses||[]).forEach(e=>{ addExp('p'); const id=pId; document.getElementById('p-ed-'+id).value=e.desc||''; document.getElementById('p-ea-'+id).value=e.amt||''; });
+  recalc();
+}
+
+function shiftDay(d){ const dt=new Date(cur+'T00:00:00'); dt.setDate(dt.getDate()+d); cur=dt.toISOString().slice(0,10); document.getElementById('dayPicker').value=cur; loadDay(cur); }
+function onDayChange(){ cur=document.getElementById('dayPicker').value; loadDay(cur); }
+
+function exportData(){
+  const payload = {version:1, exported:new Date().toISOString(), studio:'Studio Megha', ...db};
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download='studio-megha-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click(); URL.revokeObjectURL(url);
+}
+
+function importData(event){
+  const file = event.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  const status = document.getElementById('imp-status');
+  reader.onload = function(e){
+    try{
+      const parsed = JSON.parse(e.target.result);
+      if(!parsed.days) throw new Error('Invalid backup file.');
+      const dayCount = Object.keys(parsed.days).length;
+      db = {days: parsed.days};
+      save(); loadDay(cur);
+      status.className='imp-status ok';
+      status.textContent='Imported '+dayCount+' day'+(dayCount!==1?'s':'')+' of data successfully.';
+    } catch(err){
+      status.className='imp-status err';
+      status.textContent='Import failed: '+err.message;
+    }
+  };
+  reader.readAsText(file); event.target.value='';
+}
+
+function dayCalc(d){
+  const bRev=(d.bCash||0)+(d.bBkash||0)+(d.bBank||0);
+  const pRev=(d.pCash||0)+(d.pBkash||0)+(d.pBank||0);
+  const bExp=(d.bExpenses||[]).reduce((s,e)=>s+(e.amt||0),0);
+  const pExp=(d.pExpenses||[]).reduce((s,e)=>s+(e.amt||0),0);
+  return {bRev,pRev,bExp,pExp,totRev:bRev+pRev,totExp:bExp+pExp,net:bRev+pRev-bExp-pExp,clients:(d.signature||0)+(d.classic||0)+(d.glam||0)+(d.party||0)};
+}
+
+function buildMonthSel(){
+  const months = new Set(Object.keys(db.days).map(d=>d.slice(0,7)));
+  const now = new Date();
+  for(let i=0;i<6;i++){ const d=new Date(now.getFullYear(),now.getMonth()-i,1); months.add(d.toISOString().slice(0,7)); }
+  const sorted = [...months].sort().reverse();
+  const sel = document.getElementById('histMonth');
+  const c = sel.value || sorted[0];
+  sel.innerHTML = sorted.map(m=>`<option value="${m}" ${m===c?'selected':''}>${new Date(m+'-01').toLocaleString('default',{month:'long',year:'numeric'})}</option>`).join('');
+}
+
+function renderHistory(){
+  const m = document.getElementById('histMonth').value;
+  const days = Object.entries(db.days).filter(([d])=>d.startsWith(m)).sort((a,b)=>b[0].localeCompare(a[0]));
+  let mc=0,mr=0,me=0,mn=0;
+  days.forEach(([,d])=>{ const c=dayCalc(d); mc+=c.clients; mr+=c.totRev; me+=c.totExp; mn+=c.net; });
+  document.getElementById('hist-mcs').innerHTML=`
+    <div class="mc"><div class="mcl">Clients</div><div class="mcv pink">${mc}</div></div>
+    <div class="mc"><div class="mcl">Revenue</div><div class="mcv green">${fmt(mr)}</div></div>
+    <div class="mc"><div class="mcl">Expenses</div><div class="mcv red">${fmt(me)}</div></div>
+    <div class="mc"><div class="mcl">Net</div><div class="mcv ${mn>=0?'green':'red'}">${fmt(mn)}</div></div>`;
+  document.getElementById('hist-list').innerHTML = days.length ? days.map(([day,d])=>{
+    const c=dayCalc(d);
+    const chips=[];
+    if(d.signature) chips.push(`<span class="pill p-sig">${d.signature} Sig</span>`);
+    if(d.classic) chips.push(`<span class="pill p-cls">${d.classic} Classic</span>`);
+    if(d.glam) chips.push(`<span class="pill p-glam">${d.glam} Glam</span>`);
+    if(d.party) chips.push(`<span class="pill p-party">${d.party} Party</span>`);
+    return `<div class="dc">
+      <div class="dtop"><div class="ddate">${fmtD(day)}</div><div class="${c.net>=0?'green':'red'}" style="font-size:13px;font-weight:600">${fmt(c.net)} net</div></div>
+      <div style="margin-bottom:6px">${chips.join('')}</div>
+      <div class="ddtl">
+        <div class="dbox"><div class="dt">Bridal</div><div class="dv">${fmt(c.bRev)} rev · ${fmt(c.bExp)} exp</div></div>
+        <div class="dbox"><div class="dt">Party</div><div class="dv">${fmt(c.pRev)} rev · ${fmt(c.pExp)} exp</div></div>
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty">No days saved this month.</div>';
+}
+
+function bar(label, val, max, cls){ return `<div class="bw"><div class="bl"><span>${label}</span><span>${fmt(val)}</span></div><div class="bt"><div class="bf ${cls}" style="width:${Math.round(val/max*100)}%"></div></div></div>`; }
+
+function renderAnalytics(){
+  const all = Object.values(db.days);
+  let tSig=0,tCls=0,tGlam=0,tParty=0,tBRev=0,tPRev=0,tBExp=0,tPExp=0,tCash=0,tBkash=0,tBank=0;
+  all.forEach(d=>{
+    tSig+=d.signature||0; tCls+=d.classic||0; tGlam+=d.glam||0; tParty+=d.party||0;
+    tBRev+=(d.bCash||0)+(d.bBkash||0)+(d.bBank||0);
+    tPRev+=(d.pCash||0)+(d.pBkash||0)+(d.pBank||0);
+    tBExp+=(d.bExpenses||[]).reduce((s,e)=>s+(e.amt||0),0);
+    tPExp+=(d.pExpenses||[]).reduce((s,e)=>s+(e.amt||0),0);
+    tCash+=(d.bCash||0)+(d.pCash||0); tBkash+=(d.bBkash||0)+(d.pBkash||0); tBank+=(d.bBank||0)+(d.pBank||0);
+  });
+  const tRev=tBRev+tPRev, tExp=tBExp+tPExp, tNet=tRev-tExp;
+  const margin=tRev?Math.round(tNet/tRev*100):0;
+  document.getElementById('an-mcs').innerHTML=`
+    <div class="mc"><div class="mcl">Revenue</div><div class="mcv green">${fmt(tRev)}</div></div>
+    <div class="mc"><div class="mcl">Profit</div><div class="mcv ${tNet>=0?'green':'red'}">${fmt(tNet)}</div></div>
+    <div class="mc"><div class="mcl">Margin</div><div class="mcv ${margin>=0?'green':'red'}">${margin}%</div></div>
+    <div class="mc"><div class="mcl">Clients</div><div class="mcv pink">${tSig+tCls+tGlam+tParty}</div></div>`;
+  const maxP=Math.max(tSig,tCls,tGlam,1);
+  document.getElementById('an-pkgs').innerHTML=[['Signature',tSig,'bf-pink'],['Classic',tCls,'bf-amber'],['Glam',tGlam,'bf-purple']].map(([l,v,c])=>`<div class="bw"><div class="bl"><span>${l}</span><span>${v} clients</span></div><div class="bt"><div class="bf ${c}" style="width:${Math.round(v/maxP*100)}%"></div></div></div>`).join('');
+  const maxPay=Math.max(tCash,tBkash,tBank,1);
+  document.getElementById('an-pay').innerHTML=[['Cash',tCash,'bf-amber'],['bKash',tBkash,'bf-pink'],['Bank transfer',tBank,'bf-teal']].map(([l,v,c])=>bar(l,v,maxPay,c)).join('');
+  const now=new Date();
+  const last6=[];
+  for(let i=5;i>=0;i--){ const d=new Date(now.getFullYear(),now.getMonth()-i,1); last6.push(d.toISOString().slice(0,7)); }
+  const revs=last6.map(m=>Object.entries(db.days).filter(([d])=>d.startsWith(m)).reduce((s,[,d])=>s+(d.bCash||0)+(d.bBkash||0)+(d.bBank||0)+(d.pCash||0)+(d.pBkash||0)+(d.pBank||0),0));
+  const maxR=Math.max(...revs,1);
+  document.getElementById('an-monthly').innerHTML=last6.map((m,i)=>{
+    const lbl=new Date(m+'-01').toLocaleString('default',{month:'short'});
+    return `<div class="bw"><div class="bl"><span>${lbl}</span><span>${fmt(revs[i])}</span></div><div class="bt"><div class="bf bf-pink" style="width:${Math.round(revs[i]/maxR*100)}%"></div></div></div>`;
+  }).join('');
+  const maxS=Math.max(tBRev,tPRev,1);
+  document.getElementById('an-split').innerHTML=bar(`Bridal (${tSig+tCls+tGlam})`,tBRev,maxS,'bf-pink')+bar(`Party (${tParty})`,tPRev,maxS,'bf-teal');
+}
+
+document.getElementById('dayPicker').value = cur;
+loadDay(cur);
+</script>
+</body>
+</html>
